@@ -236,40 +236,40 @@ export default function InventoryPage() {
 
   return (
     <div className="flex w-full flex-col gap-5 pb-8 lg:min-h-full">
-      <header className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-3 border-b border-profundo/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <Link to="/productos" className="mb-3 inline-flex items-center gap-1 text-xs font-semibold text-caramelo transition hover:text-white">
+          <Link to="/productos" className="mb-3 inline-flex items-center gap-1 text-xs font-semibold text-rojizo transition hover:text-profundo">
             <ArrowLeftIcon className="h-3.5 w-3.5" />
             Productos
           </Link>
           <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-caramelo">Administración</p>
-          <h1 className="font-serif text-3xl font-bold text-white">Inventario</h1>
+          <h1 className="font-serif text-3xl font-bold text-profundo">Inventario</h1>
         </div>
-        <p className="max-w-md text-sm text-white/55">Existencias actuales, entradas, retiros y movimientos auditados.</p>
+        <p className="max-w-md text-sm text-texto-secundario">Existencias actuales, entradas, retiros y movimientos auditados.</p>
       </header>
 
-      <section aria-label="Resumen de existencias" className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-3">
+      <section aria-label="Resumen de existencias" className="grid grid-cols-3 divide-x divide-profundo/10 border-y border-profundo/10 py-3">
         <div className="px-3 first:pl-0">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-white/45 sm:text-xs">Productos</p>
-          <p className="mt-1 text-xl font-bold text-white">{stockSummary.total}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-texto-secundario sm:text-xs">Productos</p>
+          <p className="mt-1 text-xl font-bold text-profundo">{stockSummary.total}</p>
         </div>
         <div className="px-3 sm:px-5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-200/70 sm:text-xs">Stock bajo</p>
-          <p className="mt-1 text-xl font-bold text-amber-200">{stockSummary.low}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-800/75 sm:text-xs">Stock bajo</p>
+          <p className="mt-1 text-xl font-bold text-amber-800">{stockSummary.low}</p>
         </div>
         <div className="px-3 sm:px-5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-red-200/70 sm:text-xs">Agotados</p>
-          <p className="mt-1 text-xl font-bold text-red-200">{stockSummary.out}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-red-800/75 sm:text-xs">Agotados</p>
+          <p className="mt-1 text-xl font-bold text-red-800">{stockSummary.out}</p>
         </div>
       </section>
 
-      <div className="flex border-b border-white/10" role="tablist" aria-label="Vistas de inventario">
+      <div className="flex border-b border-profundo/10" role="tablist" aria-label="Vistas de inventario">
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'stock'}
           onClick={() => setActiveTab('stock')}
-          className={`min-h-11 border-b-2 px-4 text-sm font-semibold transition ${activeTab === 'stock' ? 'border-caramelo text-caramelo' : 'border-transparent text-white/50 hover:text-white'}`}
+          className={`min-h-11 border-b-2 px-4 text-sm font-semibold transition ${activeTab === 'stock' ? 'border-caramelo text-rojizo' : 'border-transparent text-profundo/55 hover:text-profundo'}`}
         >
           Existencias
         </button>
@@ -278,10 +278,10 @@ export default function InventoryPage() {
           role="tab"
           aria-selected={activeTab === 'history'}
           onClick={() => setActiveTab('history')}
-          className={`inline-flex min-h-11 items-center gap-2 border-b-2 px-4 text-sm font-semibold transition ${activeTab === 'history' ? 'border-caramelo text-caramelo' : 'border-transparent text-white/50 hover:text-white'}`}
+          className={`inline-flex min-h-11 items-center gap-2 border-b-2 px-4 text-sm font-semibold transition ${activeTab === 'history' ? 'border-caramelo text-rojizo' : 'border-transparent text-profundo/55 hover:text-profundo'}`}
         >
           <HistoryIcon className="h-4 w-4" />
-          Kardex
+          Historial de inventario
         </button>
       </div>
 
@@ -291,7 +291,7 @@ export default function InventoryPage() {
         <div className="grid items-start gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
           <section
             aria-label="Formulario de movimientos de inventario"
-            className="rounded-xl border border-white/10 bg-[#1a070b]/85 p-4 sm:p-5 lg:col-span-4"
+            className="rounded-xl border border-white/10 bg-[#1a070b]/85 p-4 text-white sm:p-5 lg:col-span-4"
           >
             <div className="mb-4 flex items-center gap-3 border-b border-white/10 pb-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-caramelo/10 text-caramelo">
@@ -349,11 +349,11 @@ export default function InventoryPage() {
             </form>
           </section>
 
-          <section className="min-w-0 lg:col-span-8 lg:min-h-0 lg:overflow-hidden">
+          <section className="min-w-0 rounded-xl border border-white/10 bg-[#1a070b]/85 p-4 text-white lg:col-span-8 lg:min-h-0 lg:overflow-hidden">
             <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="font-serif text-xl font-bold text-white">Stock actual</h2>
-                <p className="mt-1 text-xs text-white/45">Umbral de alerta por producto</p>
+                <p className="mt-1 text-xs text-white/60">Umbral de alerta por producto</p>
               </div>
               <div className="relative w-full sm:max-w-xs">
                 <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-caramelo" />
@@ -373,7 +373,7 @@ export default function InventoryPage() {
                       </span>
                       <div className="min-w-0">
                         <h3 className="truncate font-semibold text-white">{product.name}</h3>
-                        <p className="mt-0.5 text-xs text-white/45">Alerta mínimo: {product.min_stock_alert}</p>
+                        <p className="mt-0.5 text-xs text-white/60">Alerta mínimo: {product.min_stock_alert}</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end">
@@ -400,7 +400,7 @@ export default function InventoryPage() {
           </section>
         </div>
       ) : (
-        <section className="flex min-h-0 flex-col gap-4 lg:flex-1">
+        <section className="flex min-h-0 flex-col gap-4 rounded-xl border border-white/10 bg-[#1a070b]/85 p-4 text-white lg:flex-1">
           <form onSubmit={handleHistoryFilter} className="grid gap-3 border-b border-white/10 pb-4 sm:grid-cols-2 lg:grid-cols-5">
             <label className="text-xs font-semibold text-white/65">
               Producto

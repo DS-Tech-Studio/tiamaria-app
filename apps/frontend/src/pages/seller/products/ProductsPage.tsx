@@ -118,12 +118,12 @@ export default function ProductsPage() {
 
   return (
     <div className="flex min-w-0 w-full flex-col gap-8 pb-10 lg:h-full lg:min-h-0 lg:overflow-hidden">
-      <header className="border-b border-white/10 pb-5">
+      <header className="border-b border-profundo/10 pb-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-caramelo">Catálogo</p>
-            <h1 className="font-serif text-3xl font-bold text-white md:text-4xl">Productos</h1>
-            <p className="mt-2 max-w-2xl text-sm text-white/60">Gestiona precios, disponibilidad y catálogo del negocio.</p>
+            <h1 className="font-serif text-3xl font-bold text-profundo md:text-4xl">Productos</h1>
+            <p className="mt-2 max-w-2xl text-sm text-texto-secundario">Gestiona precios, disponibilidad y catálogo del negocio.</p>
           </div>
           {user?.role === 'ADMIN' && (
             <Link
@@ -139,7 +139,7 @@ export default function ProductsPage() {
 
       <div className="grid min-w-0 items-start gap-8 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
         {user?.role === 'ADMIN' && (
-          <section className="min-w-0 rounded-2xl border border-white/10 bg-[#1a070b]/90 p-5 shadow-xl lg:col-span-5">
+          <section className="min-w-0 rounded-2xl border border-white/10 bg-[#1a070b]/90 p-5 text-white shadow-xl lg:col-span-5">
             <form className="flex flex-col gap-3" onSubmit={handleSubmit}>
               <FormTitle title="Registrar producto" subtitle="Añade un nuevo artículo al catálogo." icon={<UsersIcon className="h-5 w-5 text-caramelo" />} />
 
@@ -169,21 +169,21 @@ export default function ProductsPage() {
             />
           </div>
 
-          <div className="min-h-0 flex-1 overflow-visible scrollbar-hidden lg:overflow-y-auto lg:h-[calc(100vh-25rem)] lg:flex-none">
+          <div className="min-h-0 min-w-0 flex-1 overflow-visible scrollbar-hidden lg:overflow-y-auto lg:h-[calc(100vh-25rem)] lg:flex-none">
             {statusError && <p className="mb-4 rounded-xl border border-red-400/30 bg-red-950/30 p-4 text-sm text-red-200" role="alert">{statusError}</p>}
             {isLoading && <p className="py-10 text-center text-sm text-white/50">Cargando productos...</p>}
 
             {!isLoading && !error && filteredProducts.length > 0 && (
-              <div className="grid gap-4">
+              <div className="grid min-w-0 gap-4">
                 {filteredProducts.map((product) => (
-                  <article key={product.id} className="rounded-2xl border border-white/10 bg-[#1a070b]/90 p-4 shadow-sm">
-                    <div className="flex items-start justify-between gap-3">
+                  <article key={product.id} className="w-full min-w-0 rounded-2xl border border-white/10 bg-[#1a070b]/90 p-4 shadow-sm">
+                    <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0">
                         <h3 className="truncate text-base font-bold text-white">{product.name}</h3>
                         <p className="mt-1 text-sm text-white/60">{product.description || 'Sin descripción'}</p>
                       </div>
 
-                      <div className="flex flex-col items-end gap-2">
+                      <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:flex-col sm:items-end sm:gap-2">
                         <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold ${!product.is_active ? 'bg-white/10 text-white/60' : product.stock_quantity === 0 ? 'bg-red-500/20 text-red-200' : product.stock_quantity <= product.min_stock_alert ? 'bg-amber-500/20 text-amber-200' : 'bg-emerald-500/20 text-emerald-200'}`}>
                           {!product.is_active ? 'Desactivado' : product.stock_quantity === 0 ? 'Agotado' : product.stock_quantity <= product.min_stock_alert ? 'Stock bajo' : 'Disponible'}
                         </span>
