@@ -12,7 +12,7 @@ export default function MainLayout() {
   const isOrdersPage = pathname === '/ordenes';
 
   return (
-    <div className="flex h-screen w-full flex-col overflow-hidden text-white">
+    <div className="flex h-screen w-full flex-col overflow-hidden text-profundo">
       <OfflineBanner />
       <Header
         userName={user?.fullName ?? user?.email ?? 'Usuario'}

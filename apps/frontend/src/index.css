@@ -9,6 +9,9 @@
   --color-rojo: #ff0000;
   --color-borgoña: #500824;
   --color-fondo-intermedio: #420815;
+  --color-fondo-claro: #f8f3ef;
+  --color-fondo-calido: #efe0d9;
+  --color-texto-secundario: #795f5e;
   --color-blanco: #ffffff;
 
   /* Typography */
@@ -25,7 +28,7 @@
   background-color: var(--color-borgoña);
 }
 
-/* Fondo unificado con el brillo rojizo idéntico a la imagen */
+/* Fondo claro cálido basado en los tonos caramelo y vino de la marca */
 html, body, #root {
   height: 100%;
   min-height: 100%;
@@ -33,22 +36,22 @@ html, body, #root {
 }
 
 body {
-  background-color: #1a0206;
+  background-color: var(--color-fondo-claro);
   background-image: 
     radial-gradient(
       circle at 18% 30%,
-      #610f1e 0%,
-      #3d0713 35%,
+      rgb(213 118 66 / 14%) 0%,
+      rgb(239 224 217 / 65%) 35%,
       transparent 70%
     ),
     radial-gradient(
       circle at 85% 75%,
-      #450816 0%,
+      rgb(213 118 66 / 10%) 0%,
       transparent 55%
     );
   background-attachment: fixed;
   background-size: cover;
-  color: var(--color-blanco);
+  color: var(--color-profundo);
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow: hidden;

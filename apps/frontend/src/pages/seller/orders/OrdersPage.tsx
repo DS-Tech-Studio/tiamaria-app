@@ -77,14 +77,14 @@ export default function OrdersPage() {
 
   return (
     <div className="flex min-w-0 w-full flex-col gap-8 pb-10">
-      <header className="border-b border-white/10 pb-5">
+      <header className="border-b border-profundo/10 pb-5">
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-caramelo">Gestión de ventas</p>
-        <h1 className="font-serif text-3xl font-bold text-white md:text-4xl">Órdenes</h1>
-        <p className="mt-2 max-w-2xl text-sm text-white/60">Registra pedidos y consulta su avance.</p>
+        <h1 className="font-serif text-3xl font-bold text-profundo md:text-4xl">Órdenes</h1>
+        <p className="mt-2 max-w-2xl text-sm text-texto-secundario">Registra pedidos y consulta su avance.</p>
       </header>
 
       <div className="grid min-w-0 items-start gap-8 lg:grid-cols-12">
-        <section className="min-w-0 rounded-2xl border border-white/10 bg-[#1a070b]/90 p-5 shadow-xl lg:col-span-6">
+        <section className="min-w-0 rounded-2xl border border-white/10 bg-[#1a070b]/90 p-5 text-white shadow-xl lg:col-span-6">
           <OrderForm onOrderCreated={handleOrderCreated} />
         </section>
 
